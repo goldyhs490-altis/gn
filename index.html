@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Night, Bhagyashiri Ji</title>
+    <style>
+        /* General Setup */
+        body {
+            background-color: #0d0d1a; /* Very dark background */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; /* Hide overflow for fireflies/stars */
+        }
+
+        /* Card Animation (Opening) */
+        .card-container {
+            perspective: 1000px;
+        }
+
+        .card {
+            width: 300px;
+            height: 400px;
+            background: linear-gradient(135deg, #1a1a33, #0a0a1a);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 50px rgba(70, 0, 100, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: cardOpen 2s ease-out forwards;
+        }
+
+        @keyframes cardOpen {
+            0% {
+                transform: rotateX(90deg) scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: rotateX(0deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Text Styling */
+        .message-box {
+            animation: textFadeIn 3s ease-in 1.5s forwards; /* Delay to appear after card opens */
+            opacity: 0;
+        }
+
+        @keyframes textFadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .message-title {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4; /* Pink glow */
+        }
+
+        .message-bhagyashiri {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #ffccff;
+        }
+
+        .message-love {
+            font-size: 1.8em;
+            color: #ff3399;
+            text-shadow: 0 0 8px #ff3399; /* Deep pink glow */
+        }
+
+        /* Star Animation (Glowing Effect) */
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #ffffff, 0 0 10px #fff;
+            animation: twinkle 4s infinite ease-in-out alternate;
+        }
+
+        /* Twinkle Animation */
+        @keyframes twinkle {
+            0% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+        }
+
+        /* Firefly Animation (Glowing and Floating) */
+        .firefly {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #ccff00; /* Neon green/yellow glow */
+            border-radius: 50%;
+            box-shadow: 0 0 5px #ccff00, 0 0 15px #ccff00;
+            opacity: 0.8;
+            animation: float 10s infinite linear alternate, blink 2s infinite step-end;
+            z-index: 10;
+        }
+
+        /* Firefly Floating Animation */
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(20px, -30px);
+            }
+            100% {
+                transform: translate(-10px, 10px);
+            }
+        }
+
+        /* Firefly Blinking/Pulsing Animation */
+        @keyframes blink {
+            0%, 50%, 100% {
+                opacity: 0.8;
+                box-shadow: 0 0 5px #ccff00, 0 0 15px #ccff00;
+            }
+            25%, 75% {
+                opacity: 0.2;
+                box-shadow: none;
+            }
+        }
+
+        /* Positioning of stars and fireflies (randomized via JS for a real project) */
+        .star:nth-child(1) { top: 10%; left: 80%; animation-delay: 0s; }
+        .star:nth-child(2) { top: 25%; left: 15%; animation-delay: 1.5s; }
+        .star:nth-child(3) { top: 60%; left: 90%; animation-delay: 3s; }
+        .star:nth-child(4) { top: 85%; left: 30%; animation-delay: 2s; }
+        .star:nth-child(5) { top: 40%; left: 5%; animation-delay: 0.5s; }
+
+        .firefly:nth-child(1) { top: 70%; left: 10%; animation-delay: 0s; }
+        .firefly:nth-child(2) { top: 30%; left: 80%; animation-delay: 3s; }
+        .firefly:nth-child(3) { top: 50%; left: 45%; animation-delay: 6s; }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="card">
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+
+            <div class="firefly"></div>
+            <div class="firefly"></div>
+            <div class="firefly"></div>
+
+            <div class="message-box">
+                <div class="message-title">Good night</div>
+                <div class="message-bhagyashiri">Bhagyashiri Ji</div>
+                <div class="message-love">I love you 💖</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
